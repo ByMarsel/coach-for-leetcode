@@ -1,0 +1,2445 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--layer-01);
+  color: var(--text-primary);
+  font: var(--text-m)/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+svg {
+  flex: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Components. One look per role; see DESIGN.md and design/components.html.
+   A screen adds only layout (position, margins, flex) on top, never a new look.
+   ========================================================================== */
+
+/* ---------- Button: text action. Variants: primary, ghost, danger; size s; state armed ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--size-l);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-m);
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+  font-size: var(--text-m);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--fill-primary);
+}
+
+.btn.primary {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+}
+
+.btn.danger {
+  color: var(--red);
+}
+
+.btn.s {
+  gap: var(--space-1);
+  height: var(--size-s);
+  padding: 0 var(--space-2);
+  font-size: var(--text-s);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn.s svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- IconButton: one icon, a tooltip and an aria-label. Variants: ghost, primary, danger; size s ---------- */
+
+.icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--size-l);
+  height: var(--size-l);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-m);
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--fill-primary);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.icon-btn.ghost:hover:not(:disabled) {
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+}
+
+.icon-btn.s {
+  min-width: var(--size-s);
+  height: var(--size-s);
+  padding: 0;
+}
+
+.icon-btn.s.ghost {
+  color: var(--text-tertiary);
+}
+
+.icon-btn.s svg {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-btn.primary {
+  color: var(--green);
+}
+
+.icon-btn.danger {
+  color: var(--red);
+}
+
+/* ---------- Chip: a quick action in a row of several; a quieter, smaller Button. Variant: danger ---------- */
+
+.chip {
+  height: var(--size-m);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-m);
+  background: var(--fill-tertiary);
+  color: var(--text-primary);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--fill-secondary);
+}
+
+.chip.danger {
+  color: var(--red);
+}
+
+/* Destructive actions ask twice: the first click arms the button.
+   After the variants, so .danger cannot win over it. */
+.btn.armed,
+.btn.armed:hover:not(:disabled),
+.icon-btn.armed,
+.icon-btn.armed:hover:not(:disabled),
+.chip.armed,
+.chip.armed:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--on-accent);
+}
+
+/* While it waits for the confirming click, an armed button drains from right to left (sidepanel.ts ARM_MS). */
+@media (prefers-reduced-motion: no-preference) {
+  .btn.armed,
+  .btn.armed:hover:not(:disabled),
+  .icon-btn.armed,
+  .icon-btn.armed:hover:not(:disabled),
+  .chip.armed,
+  .chip.armed:hover:not(:disabled) {
+    background: linear-gradient(var(--red), var(--red)) left / 100% 100% no-repeat, var(--red-deep);
+    animation: arm-drain var(--arm-ms, 4s) linear forwards;
+  }
+}
+
+@keyframes arm-drain {
+  to {
+    background-size: 0% 100%, auto;
+  }
+}
+
+/* ---------- Badge: a short read-only label. Colour: Easy, Medium, Hard, muted; variant mono ---------- */
+
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--fill-secondary);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.badge.mono {
+  font-family: var(--font-mono);
+}
+
+.Easy {
+  color: var(--easy);
+}
+
+.Medium {
+  color: var(--medium);
+}
+
+.Hard {
+  color: var(--hard);
+}
+
+.muted {
+  color: var(--text-tertiary);
+}
+
+/* ---------- Tabs: the top bar. Icons are monochrome ---------- */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-m);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-m);
+  white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.tab:hover {
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+}
+
+.tab.active {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab.icon-only {
+  flex: none;
+  width: var(--size-m);
+  padding: 0;
+  justify-content: center;
+}
+
+.tab.icon-only.active {
+  background: var(--fill-secondary);
+}
+
+.sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-tertiary);
+  margin: 0 2px;
+}
+
+/* ---------- Segmented: pick one of 2–4 options ---------- */
+
+.seg {
+  justify-self: start;
+  display: inline-flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-m);
+  background: var(--fill-secondary);
+}
+
+.seg button {
+  height: var(--size-s);
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.seg button:hover {
+  color: var(--text-primary);
+}
+
+.seg button.on {
+  background: var(--layer-02);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+:root[data-theme='dark'] .seg button.on {
+  background: var(--fill-primary);
+}
+
+/* ---------- Disclosure: shows or hides a secondary block ---------- */
+
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--size-s);
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.disclosure:hover {
+  background: var(--fill-secondary);
+  color: var(--text-primary);
+}
+
+.disclosure svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--ease);
+}
+
+.disclosure[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+
+/* ---------- Card: a group on a tinted background, no border, no shadow ---------- */
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--fill-tertiary);
+}
+
+/* ---------- Field: label, control, one-line hint ---------- */
+
+.field-label {
+  font-size: var(--text-s);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: var(--size-l);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  background: var(--fill-tertiary);
+  outline: none;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.input:focus {
+  border-color: var(--blue);
+  background-color: var(--layer-01);
+}
+
+textarea.input {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Our own caret for selects and model pickers, so it sits 12px from the edge as the text does. */
+select.input,
+.input.model-input {
+  appearance: none;
+  padding-right: var(--space-6);
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
+    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 12px) 55%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Menu: a pop-up list; it floats, so it has the shadow ---------- */
+
+.menu {
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: 1px solid var(--border-tertiary);
+  border-radius: var(--radius-l);
+  background: var(--layer-02);
+  box-shadow: var(--shadow-pop);
+}
+
+/* ---------- Dialog: a rare modal over the whole panel, blurred behind it ---------- */
+
+.dialog {
+  width: min(340px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: 1px solid var(--border-tertiary);
+  border-radius: var(--radius-l);
+  background: var(--layer-02);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+
+.dialog:focus-visible {
+  outline: none;
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(7px) saturate(0.9);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: dialog-in 180ms ease-out;
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+/* ---------- Veil: covers a view that cannot be used yet; the view blurs behind it, as behind a Dialog ---------- */
+
+/* The parent is position: relative and makes the covered content inert. */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--backdrop);
+  backdrop-filter: blur(7px) saturate(0.9);
+}
+
+/* The box in the middle looks like a Dialog: class="dialog veil-box". */
+.veil-box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.veil-title {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.veil-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.veil-box .btn {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Progress: thin bar; blue, or the timer's warn and bad ---------- */
+
+.progress {
+  height: 4px;
+  border-radius: var(--radius-s);
+  background: var(--fill-secondary);
+  overflow: hidden;
+}
+
+/* ---------- Code: inline and block ---------- */
+
+code {
+  padding: 1px var(--space-1);
+  border-radius: var(--radius-s);
+  background: var(--fill-secondary);
+  color: var(--text-secondary);
+  font: var(--text-xs) var(--font-mono);
+}
+
+pre {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--fill-tertiary);
+  overflow-x: auto;
+  white-space: pre;
+  font: var(--text-s)/1.6 var(--font-mono);
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+}
+
+/* ---------- Notice: a message about the panel itself, not from the coach ---------- */
+
+.notice {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--fill-tertiary);
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.notice.warn {
+  background: color-mix(in srgb, var(--medium) 14%, transparent);
+  color: var(--text-primary);
+}
+
+.notice.error {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+}
+
+/* ---------- List: rows split by hairlines, highlighted on hover ---------- */
+
+.list-row {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2);
+  border-top: 1px solid var(--border-quaternary);
+}
+
+.list-row:first-child {
+  border-top: none;
+}
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--text-s);
+}
+
+/* ---------- Focus and motion, for every control ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Screens: layout only.
+   ========================================================================== */
+
+/* ---------- layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topbar {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 44px 0 var(--space-1); /* ds-allow: room for the drawer's close button */
+  background: var(--fill-quaternary);
+  border-bottom: 1px solid var(--border-quaternary);
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+}
+
+.scroll {
+  overflow-y: auto;
+  padding: var(--space-4) var(--gutter);
+}
+
+.coach {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.coach-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pinned {
+  flex: none;
+  padding: var(--space-3) var(--gutter);
+  border-bottom: 1px solid var(--border-quaternary);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.chat:empty::before {
+  content: attr(data-empty);
+  margin: auto var(--space-2);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--text-s);
+}
+
+.dock {
+  flex: none;
+  padding: var(--space-2) var(--gutter) var(--space-3);
+  border-top: 1px solid var(--border-quaternary);
+  display: grid;
+  gap: var(--space-2);
+  background: var(--layer-01);
+}
+
+
+/* ---------- problem + timer ---------- */
+
+#notice {
+  margin: var(--space-4) var(--gutter);
+}
+
+#notice:empty {
+  display: none;
+}
+
+.problem-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.p-title {
+  font-size: var(--text-l);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.timer.warn {
+  color: var(--medium);
+}
+
+.timer.bad {
+  color: var(--red);
+}
+
+.timer.ok {
+  color: var(--green);
+}
+
+.timer.paused {
+  opacity: 0.5;
+}
+
+.timer-sub {
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.stats {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+#btn-pause svg {
+  fill: currentColor;
+}
+
+#btn-pause .i-play,
+#btn-pause.paused .i-pause {
+  display: none;
+}
+
+#btn-pause.paused .i-play {
+  display: block;
+  color: var(--green);
+}
+
+.icon-btn.reset svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.armed-label {
+  display: none;
+  font-size: var(--text-xs);
+}
+
+.icon-btn.armed .armed-label {
+  display: inline;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+#btn-hotcold svg,
+.hc-row svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#btn-hotcold.on {
+  color: var(--brand);
+  background: var(--fill-secondary);
+}
+
+.hc-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-quaternary);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.hc-row[hidden] {
+  display: none;
+}
+
+.hc-row svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.hc-track {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-s);
+  background: var(--fill-secondary);
+  overflow: hidden;
+}
+
+#hc-bar {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-s);
+  transition: width 0.6s ease, background-color 0.6s ease;
+}
+
+/* A check in progress: stripes run over the filled part, or over the whole track before the first reading. */
+.hc-row.busy #hc-bar,
+.hc-row.busy.pending .hc-track {
+  background-image: repeating-linear-gradient(-45deg, var(--hc-stripe) 0 6px, transparent 6px 12px);
+  background-size: 17px 17px;
+  animation: hc-stripes 0.8s linear infinite;
+}
+
+.hc-row.busy #hc-bar {
+  --hc-stripe: color-mix(in srgb, var(--on-accent) 35%, transparent);
+}
+
+.hc-row.busy.pending .hc-track {
+  --hc-stripe: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+@keyframes hc-stripes {
+  to {
+    background-position: 17px 0;
+  }
+}
+
+.hc-value {
+  min-width: 34px;
+  text-align: right;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  transition: width 0.3s;
+}
+
+#progress-bar.warn {
+  background: var(--medium);
+}
+
+#progress-bar.bad {
+  background: var(--red);
+}
+
+.result {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-s);
+  color: var(--text-secondary);
+}
+
+.result .status {
+  font-size: var(--text-l);
+  font-weight: 600;
+  color: var(--red);
+}
+
+.result.ok .status {
+  color: var(--green);
+}
+
+.result .kind {
+  margin-left: auto;
+}
+
+/* ---------- chat ---------- */
+
+.msg {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.msg.user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background: var(--fill-secondary);
+}
+
+.msg.user .label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.msg.assistant {
+  line-height: 1.6;
+}
+
+/* Chips under a reply: the solution the coach held back, or a hint. */
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  white-space: normal;
+}
+
+.msg .meta {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.codeblock {
+  position: relative;
+}
+
+.codeblock .btn {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+.msg strong {
+  font-weight: 600;
+}
+
+.thinking {
+  color: var(--text-tertiary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- dock ---------- */
+
+.dock .disclosure {
+  justify-self: start;
+  margin-left: calc(var(--space-1) * -1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+#btn-send svg,
+#btn-stop svg {
+  fill: currentColor;
+}
+
+.newchat svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.composer textarea {
+  flex: 1;
+  min-height: 56px;
+  max-height: 160px;
+  resize: none;
+  overflow-y: auto;
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Pinned to the bottom of the settings view, so Save is always in reach. */
+.save-bar {
+  position: sticky;
+  bottom: calc(var(--space-4) * -1);
+  z-index: 2;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--space-3) var(--gutter);
+  border-top: 1px solid var(--border-quaternary);
+  background: var(--layer-01);
+}
+
+/* ---------- history ---------- */
+
+.summary {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+  white-space: pre-line;
+}
+
+.history-item {
+  padding-inline: 0;
+}
+
+.history-item a {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.history-item a:hover {
+  color: var(--blue);
+}
+
+.history-item .details {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.over {
+  color: var(--red);
+}
+
+.within {
+  color: var(--green);
+}
+
+/* ---------- settings ---------- */
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.settings label,
+.settings .field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.local-origin {
+  padding: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.settings textarea {
+  min-height: 120px;
+  resize: vertical;
+  font: var(--text-xs)/1.5 var(--font-mono);
+}
+
+.model-combo {
+  position: relative;
+}
+
+.model-list {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.model-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.model-option.active {
+  background: var(--fill-tertiary);
+}
+
+.model-name {
+  overflow: hidden;
+  font-size: var(--text-s);
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model-price {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-id {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font: var(--text-xs)/1.4 var(--font-mono);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model-typed {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Settings fall into sections (AI, Timer) split by a hairline, each under its own title. */
+.settings-section,
+.settings-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.settings-section + .settings-section {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-quaternary);
+}
+
+/* A section's title with the line under it. */
+.section-head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.section-title {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+/* Two short selects side by side, the hint under both. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+}
+
+.pair .hint {
+  grid-column: 1 / -1;
+}
+
+/* A label that wraps onto two lines keeps both selects on one line. */
+.pair label {
+  align-content: end;
+}
+
+.key-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.key-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.key-row .btn {
+  flex: none;
+}
+
+.provider-fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.prompt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.prompt-row .btn {
+  flex: none;
+}
+
+.limits {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.settings label.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-s);
+}
+
+.settings label.inline input {
+  width: 64px;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-quaternary);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.about a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.about a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* The patterns site, with its own icon: the one colour icon in the panel, since it is another product's mark. */
+.about-site {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.about-site img,
+.pt-site img {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+/* ---------- questions and answers ---------- */
+
+.faq-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-m);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-quaternary);
+}
+
+.faq-item summary {
+  padding: var(--space-3) 0;
+  cursor: pointer;
+  font-size: var(--text-s);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.faq-item p {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-s);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ---------- short panels: keep the chat readable ---------- */
+
+@media (max-height: 760px) {
+  .pinned {
+    padding: var(--space-2) var(--gutter);
+    gap: var(--space-2);
+  }
+
+  .p-title {
+    font-size: var(--text-m);
+  }
+
+  .timer-card {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .timer {
+    font-size: var(--text-l);
+  }
+
+  .icon-btn:not(.s) {
+    min-width: var(--size-m);
+    height: var(--size-m);
+  }
+
+  .hc-row {
+    padding-top: var(--space-1);
+  }
+
+  .result {
+    font-size: var(--text-xs);
+  }
+
+  .chat {
+    padding: var(--space-3) var(--gutter);
+    gap: var(--space-3);
+  }
+
+  .dock {
+    padding: var(--space-2) var(--gutter) var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .chip {
+    height: var(--size-s);
+    padding: 0 var(--space-2);
+  }
+
+  .btn:not(.s) {
+    height: var(--size-m);
+  }
+}
+
+/* ---------- patterns ---------- */
+
+.patterns {
+  overflow-y: auto;
+}
+
+.pt-list {
+  padding: var(--space-3) var(--gutter) var(--space-6);
+}
+
+.pt-intro {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-s);
+  color: var(--text-secondary);
+}
+
+/* The icon stays by the first line when the text wraps. */
+.pt-site {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.pt-site img {
+  margin-top: 2px;
+}
+
+.pt-group {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.pt-rows {
+  border-radius: var(--radius-l);
+  background: var(--fill-quaternary);
+  overflow: hidden;
+}
+
+.pt-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-top: 1px solid var(--border-quaternary);
+  background: transparent;
+  text-align: left;
+}
+
+.pt-row:first-child {
+  border-top: none;
+}
+
+.pt-row:hover {
+  background: var(--fill-tertiary);
+}
+
+.pt-thumb {
+  flex: none;
+  width: 48px;
+  height: 32px;
+  border-radius: var(--radius-m);
+  background: var(--fill-quaternary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pt-thumb svg {
+  width: 40px;
+  height: 27px;
+}
+
+.pt-thumb rect {
+  rx: 2px;
+}
+
+.pt-thumb .ptr {
+  fill: var(--text-primary);
+}
+
+/* A pictogram that is a word (Fast power's pow()). */
+.pt-thumb text.word {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.pt-thumb .acc {
+  fill: var(--pt-cur-fill);
+}
+
+.pt-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pt-name {
+  font-weight: 500;
+}
+
+.pt-short {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.pt-chev,
+.pt-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pt-chev {
+  color: var(--text-tertiary);
+}
+
+.pt-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.pt-body {
+  flex: 1;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+}
+
+.pt-crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 calc(var(--space-2) * -1) var(--space-2);
+}
+
+.pt-title {
+  font-size: var(--text-l);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+}
+
+.pt-meta {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-s);
+  color: var(--text-secondary);
+}
+
+.pt-meta b {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Cards with four or five runs wrap their switch onto a second row instead of overflowing the panel. */
+.pt-variants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: fit-content;
+  margin: var(--space-4) auto 0;
+}
+
+.pt-stage {
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.pt-stage svg.anim {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 2px 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.pt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pt-cap {
+  min-height: 22px;
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-l);
+  font-weight: 500;
+}
+
+.pt-code {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) 0;
+  border-radius: var(--radius-l);
+  background: var(--fill-tertiary);
+  font: var(--text-xs)/1.6 var(--font-mono);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.pt-ln {
+  padding: 0 var(--space-3);
+}
+
+.pt-ln.pt-hl {
+  background: var(--pt-hl);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.pt-no {
+  display: inline-block;
+  width: 20px;
+  color: var(--text-tertiary);
+}
+
+.pt-code .kw {
+  color: var(--pt-kw);
+}
+
+.pt-code .fn {
+  color: var(--pt-fn);
+}
+
+.pt-code .num {
+  color: var(--pt-num);
+}
+
+.pt-code .cm {
+  color: var(--pt-cm);
+}
+
+.pt-h {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.pt-prose {
+  margin: 0 0 var(--space-4);
+  line-height: 1.6;
+}
+
+ol.pt-prose,
+ul.pt-prose {
+  padding-left: var(--space-6);
+}
+
+ol.pt-prose li,
+ul.pt-prose li {
+  margin: 0 0 var(--space-1);
+}
+
+.pt-player {
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--gutter);
+  border-top: 1px solid var(--border-quaternary);
+  background: var(--layer-01);
+}
+
+.pt-count {
+  min-width: 48px;
+  margin: 0 var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animation states, shared by every card's drawing. */
+.anim text {
+  font-size: var(--text-s);
+  fill: var(--text-primary);
+}
+
+.anim .ts {
+  font-size: 11px; /* ds-allow: SVG labels must fit their cells */
+  fill: var(--text-secondary);
+}
+
+.anim .th {
+  font-weight: 600;
+}
+
+.anim .sm {
+  font-size: 11px; /* ds-allow: SVG labels must fit their cells */
+}
+
+.anim .ptr {
+  fill: var(--text-primary);
+}
+
+.st-new rect,
+.st-new circle,
+.st-out rect,
+.st-out circle {
+  fill: var(--pt-cell);
+  stroke: var(--pt-cell-stroke);
+  stroke-width: 1.2;
+}
+
+.st-out {
+  opacity: 0.35;
+}
+
+.st-fr rect,
+.st-fr circle {
+  fill: var(--pt-fr-fill);
+  stroke: var(--pt-fr-stroke);
+  stroke-width: 1.5;
+}
+
+.st-fr text {
+  fill: var(--pt-fr-text);
+}
+
+.st-cur rect,
+.st-cur circle {
+  fill: var(--pt-cur-fill);
+  stroke: var(--pt-cur-stroke);
+  stroke-width: 1.5;
+}
+
+.st-cur text,
+.st-done text {
+  fill: var(--on-accent);
+}
+
+.st-done rect,
+.st-done circle {
+  fill: var(--pt-done-fill);
+  stroke: var(--pt-done-stroke);
+  stroke-width: 1.5;
+}
+
+.st-alt rect,
+.st-alt circle {
+  fill: var(--pt-alt-fill);
+  stroke: var(--pt-alt-stroke);
+  stroke-width: 1.5;
+}
+
+.st-alt text {
+  fill: var(--pt-alt-text);
+}
+
+.anim g[class^='st-'] text {
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+.anim g.nil text {
+  font-size: 11px; /* ds-allow: SVG labels must fit their cells */
+  font-weight: 500;
+}
+
+.ed-new {
+  stroke: var(--pt-edge);
+  stroke-width: 1.5;
+}
+
+.ed-tree {
+  stroke: var(--pt-tree);
+  stroke-width: 2.5;
+}
+
+.ed-cur {
+  stroke: var(--pt-cur-edge);
+  stroke-width: 3;
+}
+
+.ed-alt {
+  stroke: var(--pt-alt-edge);
+  stroke-width: 2.5;
+}
+
+.ed-out {
+  stroke: var(--pt-edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+.mk-new,
+.mk-out {
+  fill: var(--pt-edge);
+}
+
+.mk-tree {
+  fill: var(--pt-tree);
+}
+
+.mk-cur {
+  fill: var(--pt-cur-edge);
+}
+
+.mk-alt {
+  fill: var(--pt-alt-edge);
+}
+
+/* Water between two walls (Container With Most Water): over the bars, so the bars inside still show. */
+.anim .pt-water {
+  fill: var(--pt-water);
+}
+
+/* The best container found so far. */
+.anim .pt-best {
+  fill: none;
+  stroke: var(--pt-done-stroke);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+/* The highest bar seen from one end (Trapping Rain Water): a dashed level over the bars it covers. */
+.anim .pt-level {
+  stroke: var(--pt-edge);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pt-stage .st-cur {
+    animation: pt-pulse 1.1s ease-in-out infinite;
+  }
+
+  @keyframes pt-pulse {
+    50% {
+      opacity: 0.82;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .pt-ln {
+    padding: 0 var(--space-2);
+  }
+
+  /* The narrowest panel (320px) still fits the keys, the count and the speed on one row. */
+  .pt-player {
+    gap: 0;
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .pt-count {
+    min-width: 0;
+    margin: 0 var(--space-1);
+  }
+
+  .pt-player .seg button {
+    padding: 0 var(--space-1);
+  }
+}
+
+/* Three named tabs plus two icons do not fit a narrow panel in longer languages: drop the tab icons first. */
+@media (max-width: 460px) {
+  .tabs .tab-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .tabs .tab {
+    padding: 0 var(--space-2);
+    font-size: var(--text-s);
+  }
+}
+
+/* ---------- pattern trace: a run's code, state and history, as on the site's code screen (MAR-319) ---------- */
+/* Outside the patterns section on purpose: the site copies that one and draws its own code screen (Player.tsx).
+   A recursive run's levels of calls (MAR-275): the cursor, the variables it changed and its history rows are in the
+   colour of the level the step runs on; each line a caller waits on stays lit in the caller's colour, with a bar per
+   level waiting there; the number on the right is the level, filled for the cursor and outlined for a waiting caller,
+   «top» for the outermost call. A step back to the caller (MAR-267) has ↩ in its level's colour. */
+
+.pt-trace {
+  /* the cursor's glide; everything else a step changes fades in over the same time */
+  --glide: 0.4s;
+  /* the most bars on one line of the run; the view sets it on the code */
+  --bars: 0;
+  white-space: normal;
+  overflow: hidden;
+}
+
+.pt-trace .lv-0 {
+  --lvl: var(--pt-lv0);
+}
+
+.pt-trace .lv-1 {
+  --lvl: var(--pt-lv1);
+}
+
+.pt-trace .lv-2 {
+  --lvl: var(--pt-lv2);
+}
+
+.pt-trace .lv-3 {
+  --lvl: var(--pt-lv3);
+}
+
+@keyframes pt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The code scrolls sideways on its own when a line is longer than the panel is wide. */
+.pt-src {
+  position: relative;
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* A line is at least as wide as its code, so its light and its level's number scroll with it. */
+.pt-trace .pt-ln {
+  position: relative;
+  min-width: max-content;
+  transition: background-color var(--glide) ease-in-out;
+}
+
+.pt-src.pt-barred .pt-ln {
+  padding-left: calc(var(--bars) * 4px + var(--space-2)); /* ds-allow: a gutter as wide as the run's most bars */
+}
+
+/* The cursor box lights the line, so the line itself does not. */
+.pt-trace .pt-ln.pt-hl {
+  background: none;
+  box-shadow: none;
+}
+
+.pt-src .pt-lv {
+  background: color-mix(in srgb, var(--lvl) 20%, transparent);
+}
+
+.pt-src .pt-wait {
+  background: color-mix(in srgb, var(--lvl) 10%, transparent);
+}
+
+/* room after the code for the level's number, so it never covers a call's arguments */
+.pt-src .pt-ln.pt-lv {
+  padding-right: calc(var(--space-6) + var(--space-2)); /* ds-allow: the number's width */
+}
+
+.pt-src .pt-ln.pt-lv:has(.pt-top) {
+  padding-right: calc(var(--space-6) + var(--space-4)); /* ds-allow: «top» is wider than a number */
+}
+
+.pt-bars {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.pt-bars i {
+  width: 2px;
+  background: var(--lvl);
+}
+
+.pt-depth {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  min-width: var(--space-4);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-s);
+  transform: translateY(-50%);
+  background: var(--layer-01);
+  box-shadow: inset 0 0 0 1px var(--lvl);
+  color: var(--lvl);
+  font: 600 var(--text-xs)/16px var(--font-mono);
+  text-align: center;
+}
+
+.pt-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--pt-hl);
+  box-shadow: inset 3px 0 0 var(--brand);
+  transition:
+    transform var(--glide) ease-in-out,
+    width var(--glide) ease-in-out,
+    height var(--glide) ease-in-out,
+    background-color var(--glide) ease-in-out;
+}
+
+.pt-cursor[class*='lv-'] {
+  background: color-mix(in srgb, var(--lvl) 20%, transparent);
+  box-shadow: none;
+}
+
+.pt-cursor-bar {
+  --at: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 4px);
+  width: 2px;
+  background: var(--lvl);
+  transition:
+    left var(--glide) ease-in-out,
+    background-color var(--glide) ease-in-out;
+}
+
+.pt-cursor .pt-depth {
+  background: var(--lvl);
+  box-shadow: none;
+  color: var(--layer-01);
+  transition: background-color var(--glide) ease-in-out;
+}
+
+.pt-src .pt-hl .pt-no i {
+  font-style: normal;
+  color: var(--lvl, var(--pt-kw));
+}
+
+.pt-src .pt-bars i,
+.pt-src .pt-ln .pt-depth,
+.pt-src .pt-no i,
+.pt-state dd,
+.pt-history li {
+  animation: pt-fade-in var(--glide) ease-in-out;
+}
+
+.pt-state dt,
+.pt-state dd,
+.pt-history li,
+.pt-history button {
+  transition:
+    background-color var(--glide) ease-in-out,
+    box-shadow var(--glide) ease-in-out,
+    color var(--glide) ease-in-out;
+}
+
+/* «state», «history» or «steps | call tree», with a hint on the right */
+.pt-sec {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-3) var(--space-3) var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-quaternary);
+  color: var(--text-secondary);
+}
+
+.pt-sec .pt-sec-hint {
+  margin-left: auto;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+.pt-state {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0 var(--space-2);
+  color: var(--text-secondary);
+}
+
+.pt-state > div {
+  display: contents;
+}
+
+.pt-state dt,
+.pt-state dd {
+  margin: 0;
+  padding: 0 var(--space-1);
+}
+
+.pt-state dd {
+  overflow-wrap: anywhere;
+}
+
+.pt-state dd::before {
+  content: '= ';
+}
+
+.pt-state .pt-chg dt,
+.pt-state .pt-chg dd {
+  background: var(--pt-chg);
+  color: var(--text-primary);
+}
+
+.pt-state[class*='lv-'] .pt-chg dt,
+.pt-state[class*='lv-'] .pt-chg dd {
+  background: color-mix(in srgb, var(--lvl) 20%, transparent);
+}
+
+.pt-state[class*='lv-'] .pt-chg dt {
+  box-shadow: inset 2px 0 0 var(--lvl);
+}
+
+/* At most about ten steps tall; it scrolls past that, keeping the newest step in view. */
+.pt-history {
+  /* the rows' offset parent: the view keeps the current row in view by its offsetTop, in the list's own terms */
+  position: relative;
+  max-height: 200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Older steps fade out under the section title, but only once some are scrolled away. */
+.pt-history[data-scrolled] {
+  mask-image: linear-gradient(to bottom, transparent, var(--layer-01) var(--space-4));
+}
+
+.pt-history button {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  padding: 1px var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pt-history button:hover,
+.pt-history .pt-now button {
+  color: var(--text-primary);
+}
+
+.pt-history .pt-now {
+  background: var(--pt-hl);
+}
+
+.pt-history .pt-no {
+  flex: none;
+  width: auto;
+  min-width: var(--space-6);
+  padding-right: var(--space-1);
+}
+
+.pt-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* a step that changed no variable: what its line did, the verb in the keyword colour */
+.pt-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  min-width: 0;
+  color: var(--text-tertiary);
+}
+
+.pt-act b {
+  flex: none;
+  font-weight: inherit;
+  color: var(--pt-kw);
+}
+
+/* whether the condition held */
+.pt-act i {
+  flex: none;
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+.pt-act-back b i {
+  font-style: normal;
+}
+
+.pt-history .pt-now .pt-act,
+.pt-history button:hover .pt-act {
+  color: var(--text-secondary);
+}
+
+.pt-history .pt-now .pt-act i,
+.pt-history button:hover .pt-act i {
+  color: var(--text-primary);
+}
+
+.pt-history .pt-lv {
+  box-shadow: inset 2px 0 0 var(--lvl);
+}
+
+.pt-history .pt-lv.pt-now {
+  background: color-mix(in srgb, var(--lvl) 20%, transparent);
+}
+
+.pt-history .pt-lv .pt-act-back b {
+  color: var(--lvl);
+}
+
+/* The call tree: one row per call, nested under its caller with a thin rule per level. */
+.pt-lvl {
+  flex: none;
+  align-self: stretch;
+  width: var(--space-3);
+  box-shadow: inset 1px 0 0 var(--border-tertiary);
+}
+
+.pt-call,
+.pt-note,
+.pt-ret,
+.pt-back {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-call {
+  flex: 0 1 auto;
+}
+
+.pt-call b {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.pt-history .pt-done .pt-call b {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.pt-note {
+  flex: 0 3 auto;
+  margin-left: var(--space-2);
+  color: var(--text-tertiary);
+}
+
+.pt-ret {
+  flex: 0 1 auto;
+  margin-left: var(--space-2);
+  color: var(--text-primary);
+}
+
+.pt-ret.pt-quiet {
+  color: var(--text-tertiary);
+}
+
+.pt-ret.pt-saved {
+  color: var(--green);
+}
+
+.pt-back i {
+  font-style: normal;
+  color: var(--pt-kw);
+}
+
+.pt-at {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--space-3);
+  color: var(--text-tertiary);
+}
+
+.pt-history .pt-now .pt-at {
+  color: var(--text-secondary);
+}
+
+/* A narrow panel: bare step numbers in the call tree, no «path=», no hint beside the title. */
+@media (max-width: 460px) {
+  .pt-at-word,
+  .pt-note-key,
+  .pt-sec .pt-sec-hint {
+    display: none;
+  }
+
+  .pt-lvl {
+    width: var(--space-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .pt-history button {
+    padding: 1px var(--space-2);
+  }
+
+  .pt-sec {
+    margin: var(--space-3) var(--space-2) var(--space-1);
+  }
+
+  .pt-state {
+    margin: 0 var(--space-1);
+  }
+}
+
+/* ---------- store rating prompt: a Dialog ---------- */
+
+.ra-step {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.ra-step[hidden] {
+  display: none;
+}
+
+.ra-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.ra-close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ra-checks {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.ra-checks span {
+  display: grid;
+  place-items: center;
+  width: var(--size-s);
+  height: var(--size-s);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+}
+
+.ra-checks svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ra-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.ra-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--brand);
+}
+
+.ra-title {
+  margin: 0;
+  padding: 0 var(--space-4);
+  font-size: var(--text-l);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ra-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.ra-pair,
+.ra-stack {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.ra-pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ra-ext {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* ---------- the AI section of Settings: the setup card until a model is connected ---------- */
+
+.setup {
+  /* Long model names in the list must not widen the card past the panel. */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.setup-lead {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.setup-steps {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.setup-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.setup-row .input {
+  flex: 1;
+}
+
+.setup-row .btn {
+  flex: none;
+}
+
+.setup a,
+.pt-site a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.setup a:hover,
+.pt-site a:hover {
+  text-decoration: underline;
+}
+
+.setup .notice {
+  margin: 0;
+}

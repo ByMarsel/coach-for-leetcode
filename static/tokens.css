@@ -1,0 +1,151 @@
+/*
+ * Design tokens. The only place in the panel where colours, sizes and spacing are written as numbers:
+ * everything else uses var(--…). The rules for using them are in DESIGN.md; src/shared/design.test.ts enforces them.
+ *
+ * Colours are copied from leetcode.com (light, then `html.dark`) so the panel reads as one of its panes.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text, as on leetcode.com */
+  --layer-01: #fff;
+  --layer-02: #fff;
+  --fill-primary: #00000014;
+  --fill-secondary: #0000000f;
+  --fill-tertiary: #0000000a;
+  --fill-quaternary: #00000005;
+  --text-primary: #1a1a1a;
+  --text-secondary: #0000008c;
+  --text-tertiary: #00000057;
+  --border-tertiary: #00000014;
+  --border-quaternary: #0000000f;
+
+  /* Meaning: difficulty only */
+  --easy: #1cb8b8;
+  --medium: #ffb800;
+  --hard: #f63636;
+
+  /* Meaning: green — main action, success; red — error, danger; blue — link, focus, progress;
+     --medium doubles as the warning colour; brand — hot-cold only */
+  --green: #01b328;
+  --red: #f63636;
+  --blue: #007aff;
+  --brand: #ffa116;
+  --on-accent: #fff;
+  --red-deep: #942020; /* the track an armed button drains into */
+  --backdrop: rgb(0 0 0 / 28%); /* behind a dialog */
+
+  /* Type: five sizes */
+  --font-sans: -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 24px;
+
+  /* Spacing: a 4px grid. 1px and 2px are allowed as literals for hairlines. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* Side padding of the panel: its views, top bar and dock */
+  --gutter: var(--space-2);
+
+  /* Corners */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-full: 9999px;
+
+  /* Control heights */
+  --size-s: 24px;
+  --size-m: 28px;
+  --size-l: 32px;
+
+  /* The one shadow: pop-up menus */
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 18%);
+  --ease: 120ms ease-out;
+
+  /* Pattern visualisations only (.pt-*, .anim) */
+  --pt-accent: #7f77dd;
+  --pt-cell: #f7f7f8;
+  --pt-cell-stroke: #00000038;
+  --pt-hl: #fff4d6;
+  --pt-chg: #fff0c2;
+  --pt-kw: #534ab7;
+  --pt-fn: #185fa5;
+  --pt-num: #993c1d;
+  --pt-cm: #00000066;
+  --pt-fr-fill: #b5d4f4;
+  --pt-fr-stroke: #185fa5;
+  --pt-fr-text: #042c53;
+  --pt-water: #b5d4f4bf;
+  --pt-cur-fill: #534ab7;
+  --pt-cur-stroke: #3c3489;
+  --pt-done-fill: #0f6e56;
+  --pt-done-stroke: #085041;
+  --pt-alt-fill: #f4c0d1;
+  --pt-alt-stroke: #993556;
+  --pt-alt-text: #4b1528;
+  --pt-edge: #00000040;
+  --pt-tree: #0f6e56;
+  --pt-cur-edge: #534ab7;
+  --pt-alt-edge: #993556;
+  /* Levels of a recursive run's calls (MAR-275): orange for the outermost call, then green, violet, yellow */
+  --pt-lv0: #e2501b;
+  --pt-lv1: #0e8a4f;
+  --pt-lv2: #7a5ae0;
+  --pt-lv3: #b07800;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --layer-01: #262626;
+  --layer-02: #323232;
+  --fill-primary: #ffffff24;
+  --fill-secondary: #ffffff1a;
+  --fill-tertiary: #ffffff14;
+  --fill-quaternary: #ffffff0f;
+  --text-primary: #f5f5f5;
+  --text-secondary: #fff9;
+  --text-tertiary: #fff6;
+  --border-tertiary: #ffffff24;
+  --border-quaternary: #ffffff1a;
+  --easy: #46c6c2;
+  --medium: #fac31d;
+  --hard: #f8615c;
+  --green: #28c244;
+  --red: #f8615c;
+  --blue: #1a90ff;
+  --red-deep: #953a37;
+  --backdrop: rgb(0 0 0 / 42%);
+  --pt-accent: #afa9ec;
+  --pt-cell: #ffffff10;
+  --pt-cell-stroke: #ffffff47;
+  --pt-hl: #4a3a12;
+  --pt-chg: #5a4510;
+  --pt-kw: #afa9ec;
+  --pt-fn: #85b7eb;
+  --pt-num: #f0997b;
+  --pt-cm: #ffffff73;
+  --pt-fr-fill: #0c447c;
+  --pt-fr-stroke: #85b7eb;
+  --pt-fr-text: #e6f1fb;
+  --pt-water: #0c447cbf;
+  --pt-cur-stroke: #afa9ec;
+  --pt-done-stroke: #5dcaa5;
+  --pt-alt-fill: #72243e;
+  --pt-alt-stroke: #ed93b1;
+  --pt-alt-text: #fbeaf0;
+  --pt-edge: #ffffff4d;
+  --pt-tree: #5dcaa5;
+  --pt-cur-edge: #afa9ec;
+  --pt-alt-edge: #ed93b1;
+  --pt-lv0: #ff5a2b;
+  --pt-lv1: #1fb36b;
+  --pt-lv2: #a78bfa;
+  --pt-lv3: #e3a008;
+}

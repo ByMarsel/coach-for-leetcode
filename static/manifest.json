@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "AI Coach for LeetCode",
+  "version": "0.7.0",
+  "description": "Learning mode for LeetCode: hints, code review, a hot-cold bar and 23 step-by-step algorithm patterns, on the AI model you choose.",
+  "minimum_chrome_version": "120",
+  "homepage_url": "https://github.com/ByMarsel/coach-for-leetcode",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": ["https://leetcode.com/*", "https://api.anthropic.com/*", "https://api.openai.com/*", "https://openrouter.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "AI Coach for LeetCode: show or hide the panel",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidepanel.html"],
+      "matches": ["https://leetcode.com/*"],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["main-world.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

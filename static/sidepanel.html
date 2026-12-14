@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Coach for LeetCode</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <nav class="tabs">
+          <button type="button" data-view="coach" class="tab active">
+            <svg class="tab-icon coach" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" /></svg>
+            <span data-i18n="tabCoach"></span>
+          </button>
+          <span class="sep"></span>
+          <button type="button" data-view="patterns" class="tab">
+            <svg class="tab-icon patterns" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6" /></svg>
+            <span data-i18n="tabPatterns"></span>
+          </button>
+          <span class="sep"></span>
+          <button type="button" data-view="history" class="tab">
+            <svg class="tab-icon history" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 3" /></svg>
+            <span data-i18n="tabHistory"></span>
+          </button>
+        </nav>
+        <span class="spacer"></span>
+        <button type="button" data-view="help" class="tab icon-only" data-i18n-title="tabHelp" data-i18n-aria="tabHelp">
+          <svg class="tab-icon help" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></svg>
+        </button>
+        <button type="button" data-view="settings" class="tab icon-only" data-i18n-title="tabSettings" data-i18n-aria="tabSettings">
+          <svg class="tab-icon settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        </button>
+      </header>
+
+      <section id="view-coach" class="view coach">
+        <div id="ai-gate" class="veil" hidden>
+          <div class="dialog veil-box">
+            <h2 class="veil-title" data-i18n="aiGateTitle"></h2>
+            <p class="veil-text" data-i18n="setupLead"></p>
+            <button type="button" id="ai-gate-btn" class="btn primary" data-i18n="aiGateBtn"></button>
+          </div>
+        </div>
+        <p id="notice" class="empty"></p>
+
+        <div id="problem-box" class="coach-body" hidden>
+          <div class="pinned">
+            <div class="problem-head">
+              <span id="p-title" class="p-title"></span>
+              <span id="p-diff" class="badge"></span>
+              <span class="spacer"></span>
+              <button type="button" id="btn-newchat" class="icon-btn ghost s newchat" data-i18n-title="tipNewChat" data-i18n-aria="newChat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+              </button>
+            </div>
+
+            <div class="card timer-card">
+              <div class="timer-row">
+                <span id="timer" class="timer">00:00</span>
+                <span id="timer-sub" class="timer-sub"></span>
+                <span class="spacer"></span>
+                <button type="button" id="btn-pause" class="icon-btn">
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
+                </button>
+                <button type="button" id="btn-reset" class="icon-btn reset">
+                  <svg class="i-reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" /></svg>
+                  <span class="armed-label" data-i18n="resetConfirm"></span>
+                </button>
+              </div>
+              <div class="progress"><div id="progress-bar"></div></div>
+              <div class="stats-row">
+                <span id="stats" class="stats"></span>
+                <button type="button" id="btn-hotcold" class="icon-btn ghost s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V4.5a2 2 0 0 0-4 0v10.26a4 4 0 1 0 4 0z" /></svg></button>
+              </div>
+              <div id="hc-row" class="hc-row" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V4.5a2 2 0 0 0-4 0v10.26a4 4 0 1 0 4 0z" /></svg>
+                <div class="hc-track"><div id="hc-bar"></div></div>
+                <span id="hc-value" class="hc-value"></span>
+              </div>
+            </div>
+
+            <div id="last-result" class="result" hidden></div>
+          </div>
+
+          <div id="chat" class="chat"></div>
+
+          <div class="dock">
+            <button type="button" id="btn-actions" class="disclosure" aria-expanded="true" aria-controls="actions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              <span data-i18n="actionsLabel"></span>
+            </button>
+            <div id="actions" class="actions">
+              <button type="button" class="chip" data-action="explain" data-i18n-title="tipExplain" data-i18n="actExplain"></button>
+              <button type="button" class="chip" data-action="nudge" data-i18n-title="tipNudge" data-i18n="actNudge"></button>
+              <button type="button" class="chip" data-action="hint" data-i18n-title="tipHint" data-i18n="actHint"></button>
+              <button type="button" class="chip" data-action="plan" data-i18n-title="tipPlan" data-i18n="actPlan"></button>
+              <button type="button" class="chip" data-action="review" data-i18n-title="tipReview" data-i18n="actReview"></button>
+              <button type="button" class="chip" data-action="tests" data-i18n-title="tipTests" data-i18n="actTests"></button>
+              <button type="button" class="chip" data-action="debug" data-i18n-title="tipDebug" data-i18n="actDebug" hidden></button>
+              <button type="button" class="chip" data-action="debrief" data-i18n-title="tipDebrief" data-i18n="actDebrief" hidden></button>
+              <button type="button" class="chip danger" data-action="solution" data-i18n-title="tipSolution" data-i18n="actSolution"></button>
+            </div>
+            <form id="composer" class="composer">
+              <textarea id="input" class="input" rows="2" data-i18n-placeholder="inputPlaceholder"></textarea>
+              <button type="submit" id="btn-send" class="icon-btn primary" data-i18n-title="inputHint" data-i18n-aria="send">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" /></svg>
+              </button>
+              <button type="button" id="btn-stop" class="icon-btn danger" data-i18n-title="stop" data-i18n-aria="stop" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-patterns" class="view patterns" hidden></section>
+
+      <section id="view-history" class="view scroll" hidden>
+        <div id="history-summary" class="summary"></div>
+        <div id="history-list"></div>
+      </section>
+
+      <section id="view-help" class="view scroll faq" hidden>
+        <h2 class="faq-title" data-i18n="tabHelp"></h2>
+        <details class="faq-item">
+          <summary data-i18n="faqHowQ"></summary>
+          <p data-i18n="faqHowA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqCostQ"></summary>
+          <p data-i18n="faqCostA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqKeyQ"></summary>
+          <p data-i18n="faqKeyA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqSafeQ"></summary>
+          <p data-i18n="faqSafeA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqHotQ"></summary>
+          <p data-i18n="faqHotA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqTimerQ"></summary>
+          <p data-i18n="faqTimerA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqLocalQ"></summary>
+          <p data-i18n="faqLocalA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqStyleQ"></summary>
+          <p data-i18n="faqStyleA"></p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faqContestQ"></summary>
+          <p data-i18n="faqContestA"></p>
+        </details>
+      </section>
+
+      <section id="view-settings" class="view scroll" hidden>
+        <!-- The setup card's fields sit inside the Settings form on screen but belong to this one (form="setup-form"). -->
+        <form id="setup-form"></form>
+        <form id="settings-form" class="settings">
+          <label>
+            <span class="field-label" data-i18n="sUiLang"></span>
+            <select class="input" id="s-ui-lang"></select>
+          </label>
+          <section class="settings-section" aria-labelledby="s-ai-title">
+            <div class="section-head">
+              <h2 id="s-ai-title" class="section-title">AI</h2>
+              <p id="setup-lead" class="setup-lead" data-i18n="setupLead"></p>
+            </div>
+            <label>
+              <span class="field-label" data-i18n="sProvider"></span>
+              <select class="input" id="s-provider">
+                <option value="openrouter">OpenRouter</option>
+                <option value="anthropic">Anthropic (Claude)</option>
+                <option value="openai">OpenAI</option>
+                <option value="local" data-i18n="provLocal"></option>
+              </select>
+            </label>
+            <div id="ai-setup" class="card setup" hidden>
+              <ol id="setup-steps" class="setup-steps"></ol>
+              <div id="setup-key-row" class="setup-row">
+                <input id="setup-key" form="setup-form" class="input" type="password" autocomplete="off" spellcheck="false" />
+              </div>
+              <div id="setup-model-row" class="setup-row">
+                <select id="setup-model" form="setup-form" class="input" data-i18n-aria="sModel"></select>
+                <button type="submit" id="setup-connect" form="setup-form" class="btn primary" data-i18n="setupConnect"></button>
+              </div>
+              <span id="setup-model-note" class="hint"></span>
+              <span id="setup-hint" class="hint setup-links"></span>
+              <p id="setup-status" class="notice" role="status" hidden></p>
+            </div>
+            <div class="provider-fields" data-provider="anthropic">
+              <label>
+                <span class="field-label" data-i18n="sKey" data-i18n-provider="Anthropic"></span>
+                <span class="key-row"><input class="input" id="s-key-anthropic" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" data-empty="sk-ant-…" /><button type="button" class="btn ghost key-remove" data-provider="anthropic" data-i18n="removeKey" hidden></button></span>
+              </label>
+              <label>
+                <span class="field-label" data-i18n="sModel"></span>
+                <select class="input" id="s-model-anthropic"></select>
+                <span id="s-model-anthropic-price" class="hint price-line"></span>
+                <span class="hint" data-i18n="sCheckAnthropic"></span>
+              </label>
+            </div>
+            <div class="provider-fields" data-provider="openai" hidden>
+              <label>
+                <span class="field-label" data-i18n="sKey" data-i18n-provider="OpenAI"></span>
+                <span class="key-row"><input class="input" id="s-key-openai" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" data-empty="sk-…" /><button type="button" class="btn ghost key-remove" data-provider="openai" data-i18n="removeKey" hidden></button></span>
+              </label>
+              <div class="field">
+                <label class="field-label" for="s-model-openai" data-i18n="sModel"></label>
+                <div class="model-combo">
+                  <input id="s-model-openai" class="input model-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-model-openai-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="sModelSearchPlaceholder" />
+                  <ul id="s-model-openai-list" class="menu model-list" role="listbox" hidden></ul>
+                </div>
+                <span id="s-model-openai-price" class="hint price-line" hidden></span>
+                <span class="hint" data-i18n="sOpenaiHint"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="s-check-openai" data-i18n="sCheckModel"></label>
+                <div class="model-combo">
+                  <input id="s-check-openai" class="input model-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-check-openai-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="sModelSearchPlaceholder" />
+                  <ul id="s-check-openai-list" class="menu model-list" role="listbox" hidden></ul>
+                </div>
+                <span id="s-check-openai-price" class="hint price-line" hidden></span>
+                <span class="hint" data-i18n="sCheckModelHint"></span>
+              </div>
+            </div>
+            <div class="provider-fields" data-provider="openrouter" hidden>
+              <label>
+                <span class="field-label" data-i18n="sKey" data-i18n-provider="OpenRouter"></span>
+                <span class="key-row"><input class="input" id="s-key-openrouter" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…" data-empty="sk-or-…" /><button type="button" class="btn ghost key-remove" data-provider="openrouter" data-i18n="removeKey" hidden></button></span>
+              </label>
+              <div class="field">
+                <label class="field-label" for="s-model-openrouter" data-i18n="sModel"></label>
+                <div class="model-combo">
+                  <input id="s-model-openrouter" class="input model-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-model-openrouter-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="sModelSearchPlaceholder" />
+                  <ul id="s-model-openrouter-list" class="menu model-list" role="listbox" hidden></ul>
+                </div>
+                <span id="s-model-openrouter-price" class="hint price-line" hidden></span>
+                <span class="hint" data-i18n="sOpenrouterHint"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="s-check-openrouter" data-i18n="sCheckModel"></label>
+                <div class="model-combo">
+                  <input id="s-check-openrouter" class="input model-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-check-openrouter-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="sModelSearchPlaceholder" />
+                  <ul id="s-check-openrouter-list" class="menu model-list" role="listbox" hidden></ul>
+                </div>
+                <span id="s-check-openrouter-price" class="hint price-line" hidden></span>
+                <span class="hint" data-i18n="sCheckModelHint"></span>
+              </div>
+            </div>
+            <div class="provider-fields" data-provider="local" hidden>
+              <label>
+                <span class="field-label" data-i18n="sLocalUrl"></span>
+                <input class="input" id="s-local-url" type="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1" />
+                <span class="hint" data-i18n="sLocalUrlHint"></span>
+              </label>
+              <div class="field">
+                <label class="field-label" for="s-model-local" data-i18n="sModel"></label>
+                <div class="model-combo">
+                  <input id="s-model-local" class="input model-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-model-local-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="sModelSearchPlaceholder" />
+                  <ul id="s-model-local-list" class="menu model-list" role="listbox" hidden></ul>
+                </div>
+                <span id="s-model-local-price" class="hint price-line" hidden></span>
+                <span id="s-local-status" class="hint" role="status"></span>
+                <span class="hint" data-i18n="sLocalHint"></span>
+              </div>
+              <div class="field">
+                <span class="hint" data-i18n="sLocalSetup"></span>
+                <code id="s-local-origin" class="local-origin"></code>
+              </div>
+            </div>
+            <div id="ai-more" class="settings-group">
+              <div class="pair">
+                <label>
+                  <span class="field-label" data-i18n="sEffort"></span>
+                  <select class="input" id="s-effort">
+                    <option value="low" data-i18n="effortLow"></option>
+                    <option value="medium" data-i18n="effortMedium"></option>
+                    <option value="high" data-i18n="effortHigh"></option>
+                  </select>
+                </label>
+                <label>
+                  <span class="field-label" data-i18n="sAnswerLang"></span>
+                  <select class="input" id="s-answer-lang"></select>
+                </label>
+                <span class="hint" data-i18n="sAnswerLangHint"></span>
+              </div>
+              <div>
+                <button type="button" id="s-prompt-toggle" class="disclosure" aria-expanded="false" aria-controls="s-prompt-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <span data-i18n="sPrompt"></span>
+                </button>
+              </div>
+              <label id="s-prompt-box" hidden>
+                <textarea class="input" id="s-prompt" rows="10" spellcheck="false" data-i18n-aria="sPrompt"></textarea>
+                <span class="prompt-row">
+                  <span class="hint" data-i18n="sPromptHint"></span>
+                  <button type="button" id="s-prompt-reset" class="btn ghost" data-i18n="sPromptReset"></button>
+                </span>
+              </label>
+            </div>
+            <span class="hint" data-i18n="setupKeysSafe"></span>
+          </section>
+          <section class="settings-section" aria-labelledby="s-timer-title">
+            <h2 id="s-timer-title" class="section-title" data-i18n="sTimer"></h2>
+            <div class="field">
+              <span class="field-label" data-i18n="sLimits"></span>
+              <div class="limits">
+                <label class="inline"><span class="Easy">Easy</span><input class="input" id="s-easy" type="number" min="1" max="600" /></label>
+                <label class="inline"><span class="Medium">Medium</span><input class="input" id="s-medium" type="number" min="1" max="600" /></label>
+                <label class="inline"><span class="Hard">Hard</span><input class="input" id="s-hard" type="number" min="1" max="600" /></label>
+              </div>
+            </div>
+          </section>
+          <div class="composer-row save-bar">
+            <span id="settings-status" class="hint" role="status"></span>
+          </div>
+        </form>
+        <footer class="about">
+          <span id="about-version"></span>
+          <a id="about-site" class="about-site" href="https://www.patternshero.com/en/?utm_source=ai-coach&amp;utm_medium=extension&amp;utm_content=settings" target="_blank" rel="noreferrer"><img src="icons/patternshero.svg" alt="" />Patterns Hero ↗</a>
+          <a href="https://github.com/ByMarsel/coach-for-leetcode" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/ByMarsel/coach-for-leetcode/blob/main/TERMS.md" target="_blank" rel="noreferrer" data-i18n="footerTerms"></a>
+          <a href="https://github.com/ByMarsel/coach-for-leetcode/blob/main/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="footerPrivacy"></a>
+          <a href="mailto:help@marsel.engineer" data-i18n="footerSupport"></a>
+        </footer>
+      </section>
+
+      <!-- Asks for a store rating once, after the third solved problem: a question first, then rate or tell support. -->
+      <dialog id="review-ask" class="dialog review-ask" aria-labelledby="ra-title" tabindex="-1">
+        <button type="button" class="icon-btn ghost s ra-close" data-ra="later" data-i18n-title="reviewClose" data-i18n-aria="reviewClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+        <div class="ra-step" data-step="ask">
+          <div class="ra-checks" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+          </div>
+          <h2 id="ra-title" class="ra-title"></h2>
+          <p class="ra-text" data-i18n="reviewQuestion"></p>
+          <div class="ra-pair">
+            <button type="button" class="btn" data-ra="yes" data-i18n="reviewYes"></button>
+            <button type="button" class="btn" data-ra="no" data-i18n="reviewNo"></button>
+          </div>
+        </div>
+        <div class="ra-step" data-step="yes" hidden>
+          <div class="ra-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg></div>
+          <h2 class="ra-title" data-i18n="reviewYesTitle"></h2>
+          <p class="ra-text" data-i18n="reviewYesText"></p>
+          <div class="ra-stack">
+            <a class="btn primary ra-store" data-ra="rate" target="_blank" rel="noreferrer"><span data-i18n="reviewRate"></span><svg class="ra-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg></a>
+            <button type="button" class="btn ghost" data-ra="later" data-i18n="reviewLater"></button>
+          </div>
+          <button type="button" class="btn ghost s" data-ra="never" data-i18n="reviewNever"></button>
+        </div>
+        <div class="ra-step" data-step="no" hidden>
+          <h2 class="ra-title" data-i18n="reviewNoTitle"></h2>
+          <p class="ra-text" data-i18n="reviewNoText"></p>
+          <div class="ra-stack">
+            <a class="btn primary" data-ra="support" href="mailto:help@marsel.engineer?subject=AI%20Coach%20for%20LeetCode%20feedback" data-i18n="reviewSupport"></a>
+            <a class="btn ghost ra-store" data-ra="rate" target="_blank" rel="noreferrer"><span data-i18n="reviewRate"></span><svg class="ra-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg></a>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
