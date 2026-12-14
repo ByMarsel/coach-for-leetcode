@@ -1,5 +1,6 @@
 // The store rating prompt: a modal that asks whether the coach helps, then offers the store or support.
 
+import { contactMailto } from '../shared/contact.ts';
 import type { Translate } from '../shared/i18n.ts';
 import {
   NEW_REVIEW_ASK,
@@ -47,6 +48,7 @@ export class ReviewPrompt {
     this.target = target;
     this.title = dialog.querySelector<HTMLElement>('.ra-title')!;
     for (const a of dialog.querySelectorAll<HTMLAnchorElement>('.ra-store')) a.href = reviewUrl(chrome.runtime.id);
+    dialog.querySelector<HTMLAnchorElement>('[data-ra="support"]')!.href = contactMailto('AI Coach for LeetCode feedback');
     dialog.addEventListener('click', (e) => this.onClick(e));
     // Esc puts the prompt off, like ×.
     dialog.addEventListener('cancel', (e) => {

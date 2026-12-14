@@ -32,6 +32,7 @@ import {
   normalizeLocalUrl,
   timeStatus,
 } from '../shared/logic.ts';
+import { contactMailto } from '../shared/contact.ts';
 import { renderMarkdown, stablePartial } from '../shared/markdown.ts';
 import { addSpend, CLAUDE_MODEL_NAMES, claudePrice, formatPerMillion, formatUsd, NO_SPEND } from '../shared/pricing.ts';
 import type { Spend } from '../shared/pricing.ts';
@@ -98,6 +99,7 @@ const ui = {
   setupStatus: byId('setup-status'),
   aiMore: byId('ai-more'),
   aboutSite: byId<HTMLAnchorElement>('about-site'),
+  aboutSupport: byId<HTMLAnchorElement>('about-support'),
   composer: byId<HTMLFormElement>('composer'),
   input: byId<HTMLTextAreaElement>('input'),
   actions: byId('actions'),
@@ -134,6 +136,7 @@ const ui = {
   actionButtons: [...document.querySelectorAll<HTMLButtonElement>('[data-action]')],
   tabButtons: [...document.querySelectorAll<HTMLButtonElement>('[data-view]')],
 };
+ui.aboutSupport.href = contactMailto();
 
 type ViewName = 'coach' | 'patterns' | 'history' | 'settings' | 'help';
 

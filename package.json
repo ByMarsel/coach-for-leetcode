@@ -1,6 +1,6 @@
 {
   "name": "coach-for-leetcode",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "AI Coach for LeetCode: a learning-mode browser extension with a timer, a hint ladder, code review and step-by-step algorithm patterns, on the AI model you choose",
   "license": "MIT",

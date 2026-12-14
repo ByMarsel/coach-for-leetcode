@@ -1,6 +1,6 @@
 # Terms of use
 
-Effective: 8 November 2026
+Effective: 14 December 2026
 
 By installing or using AI Coach for LeetCode ("the extension") you agree to these terms.
 
@@ -38,4 +38,4 @@ These terms may change. The current version is always published at this address.
 
 ## Contact
 
-help@marsel.engineer
+[privacy@patternshero.com](mailto:privacy@patternshero.com)
