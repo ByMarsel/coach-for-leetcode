@@ -7,7 +7,7 @@
 **A learning mode for LeetCode.** 🧠
 Solve the problem yourself, with a coach that nudges instead of spoiling.
 
-![Chrome Web Store: coming soon](https://img.shields.io/badge/Chrome%20Web%20Store-coming%20soon-4285F4?logo=googlechrome&logoColor=white)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/jmbmdecaoodafgffdaeemjfoolicfceg?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=4285F4)](https://chromewebstore.google.com/detail/ai-coach-for-leetcode/jmbmdecaoodafgffdaeemjfoolicfceg)
 ![Languages: 6](https://img.shields.io/badge/languages-6-34c77b)
 ![Bring your own key](https://img.shields.io/badge/AI-Claude%20%C2%B7%20OpenAI%20%C2%B7%20OpenRouter-f5b83d)
 
@@ -89,7 +89,7 @@ The coach switches itself off on LeetCode contest pages: contest rules forbid AI
 
 ## 🚀 Get it
 
-Coming soon to the **Chrome Web Store**. Install it, open any problem on leetcode.com, paste your API key in **Settings**, and start solving.
+Install it from the **[Chrome Web Store](https://chromewebstore.google.com/detail/ai-coach-for-leetcode/jmbmdecaoodafgffdaeemjfoolicfceg)**, open any problem on leetcode.com, paste your API key in **Settings** (or pick a local model), and start solving.
 
 Built and tested in Google Chrome. It should also work in other Chromium-based browsers, such as Microsoft Edge, Brave, Opera and Arc, which install extensions from the Chrome Web Store.
 
