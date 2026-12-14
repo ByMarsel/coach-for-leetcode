@@ -93,6 +93,25 @@ Coming soon to the **Chrome Web Store**. Install it, open any problem on leetcod
 
 Built and tested in Google Chrome. It should also work in other Chromium-based browsers, such as Microsoft Edge, Brave, Opera and Arc, which install extensions from the Chrome Web Store.
 
+## 🛠️ Build from source
+
+You need Node.js 24 or newer.
+
+```sh
+npm install
+npm run build      # the unpacked extension in dist/
+npm test           # unit tests
+npm run typecheck
+```
+
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick `dist/`. `npm run package` makes the zip for the store; `npm run e2e` drives the built extension on leetcode.com with Puppeteer.
+
+The code: `src/page/` runs on the LeetCode page, `src/panel/` is the side panel (coach, providers, the Patterns tab), `src/background.ts` is the service worker, `static/` holds the HTML, CSS and manifest.
+
+## 📄 License
+
+[MIT](LICENSE).
+
 ## 🙋 Help
 
 Questions, ideas or bugs: [open an issue](https://github.com/ByMarsel/coach-for-leetcode/issues) or write to [help@marsel.engineer](mailto:help@marsel.engineer).

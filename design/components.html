@@ -1,0 +1,292 @@
+<!doctype html>
+<!--
+  The design-system showcase: every component of static/sidepanel.css, drawn by that very stylesheet.
+  Open it straight from disk. ?theme=dark switches the theme. Build mockups for new screens from these pieces.
+  src/shared/design.test.ts fails if a class here is missing from the stylesheet, or a component is missing here.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coach for LeetCode — components</title>
+    <link rel="stylesheet" href="../static/tokens.css" />
+    <link rel="stylesheet" href="../static/sidepanel.css" />
+    <script>
+      if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    </script>
+    <style>
+      /* The showcase frame only; nothing here ships. */
+      html, body { height: auto; }
+      body { background: var(--fill-quaternary); }
+      .ds-head { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-6) var(--space-6) 0; }
+      .ds-head h1 { margin: 0; font-size: var(--text-l); font-weight: 600; }
+      .ds-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6); padding: var(--space-6); }
+      .ds-panel { width: 400px; padding: var(--space-4) var(--gutter); border-radius: var(--radius-l); background: var(--layer-01); border: 1px solid var(--border-quaternary); display: grid; gap: var(--space-6); }
+      .ds-item { display: grid; gap: var(--space-2); }
+      .ds-name { display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-xs); color: var(--text-tertiary); }
+      .ds-name b { font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+      .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+      .ds-panel > .topbar { margin: calc(var(--space-4) * -1) calc(var(--gutter) * -1) 0; border-radius: var(--radius-l) var(--radius-l) 0 0; padding-right: var(--space-1); }
+      .ds-panel .model-list { position: static; }
+    </style>
+  </head>
+  <body>
+    <header class="ds-head">
+      <h1>Components</h1>
+      <span class="hint">static/tokens.css + static/sidepanel.css · rules in DESIGN.md</span>
+      <span class="spacer"></span>
+      <a class="btn ghost s" href="?theme=light">Light</a>
+      <a class="btn ghost s" href="?theme=dark">Dark</a>
+    </header>
+
+    <main class="ds-grid">
+      <!-- ============ Column 1: the coach tab, assembled ============ -->
+      <section class="ds-panel">
+        <header class="topbar">
+          <nav class="tabs">
+            <button type="button" class="tab active">
+              <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" /></svg>
+              <span>Problem</span>
+            </button>
+            <span class="sep"></span>
+            <button type="button" class="tab">Patterns</button>
+            <span class="sep"></span>
+            <button type="button" class="tab">History</button>
+          </nav>
+          <span class="spacer"></span>
+          <button type="button" class="tab icon-only" title="Help">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></svg>
+          </button>
+        </header>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Badge</b>.badge · .Easy .Medium .Hard .muted · .mono</div>
+          <div class="problem-head">
+            <span class="p-title">1. Two Sum</span>
+            <span class="badge Easy">Easy</span>
+            <span class="spacer"></span>
+            <button type="button" class="icon-btn ghost s newchat" title="New chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+            </button>
+          </div>
+          <div class="ds-row">
+            <span class="badge Medium">Medium</span>
+            <span class="badge Hard">Hard</span>
+            <span class="badge muted">Loading…</span>
+            <span class="badge mono">left = 1</span>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Card · Progress</b>.card · .progress</div>
+          <div class="card timer-card">
+            <div class="timer-row">
+              <span class="timer">07:32</span>
+              <span class="timer-sub">of 15:00 · 07:27 left</span>
+              <span class="spacer"></span>
+              <button type="button" id="btn-pause" class="icon-btn" title="Pause">
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+              </button>
+              <button type="button" class="icon-btn reset" title="Reset">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" /></svg>
+              </button>
+            </div>
+            <div class="progress"><div id="progress-bar" style="width: 50%"></div></div>
+            <span class="stats">runs 2 · submits 0 · hints 1</span>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Status</b>.result · .ok</div>
+          <div class="result"><span class="status">Wrong Answer</span><span>2 / 3 tests</span><span class="kind">Run</span></div>
+          <div class="result ok"><span class="status">Accepted</span><span>63 / 63 tests</span><span class="kind">Submit</span></div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Message</b>.msg .user / .assistant / .notice</div>
+          <div class="chat" style="padding: 0; overflow: visible">
+            <div class="msg user"><div class="label">Message</div>Maybe I check every pair with two loops?</div>
+            <div class="msg assistant">That works, but with <code>n = 10^4</code> it is about 10^8 checks. Look for a single pass.</div>
+            <div class="msg assistant">I'll keep the full solution back for now: try the one-pass idea first.<div class="msg-actions"><button type="button" class="chip danger">Show solution</button><button type="button" class="chip">Hint</button></div></div>
+            <div class="msg notice">Stopped.</div>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Disclosure · Chip</b>.disclosure · .chip · .danger</div>
+          <div class="dock" style="padding: 0; border: none">
+            <button type="button" class="disclosure" aria-expanded="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              <span>Coach actions</span>
+            </button>
+            <div class="actions">
+              <button type="button" class="chip">Explain problem</button>
+              <button type="button" class="chip">Hint</button>
+              <button type="button" class="chip">Plan</button>
+              <button type="button" class="chip danger">Show solution</button>
+              <button type="button" class="chip danger armed">Click again to show</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Composer</b>textarea.input · .icon-btn.primary</div>
+          <form class="composer">
+            <textarea class="input" rows="2" placeholder="Your idea or question…"></textarea>
+            <button type="button" id="btn-send" class="icon-btn primary" title="Send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" /></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ Column 2: controls ============ -->
+      <section class="ds-panel">
+        <div class="ds-item">
+          <div class="ds-name"><b>Button</b>.btn · .primary .ghost .danger · .s · .armed</div>
+          <div class="ds-row">
+            <button type="button" class="btn primary">Submit</button>
+            <button type="button" class="btn">Save</button>
+            <button type="button" class="btn ghost">Cancel</button>
+            <button type="button" class="btn danger">Remove</button>
+          </div>
+          <div class="ds-row">
+            <button type="button" class="btn armed">Click again to delete</button>
+            <button type="button" class="btn" disabled>Disabled</button>
+            <button type="button" class="btn s">Copy</button>
+            <button type="button" class="btn ghost s">Patterns</button>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>IconButton</b>.icon-btn · .ghost .primary .danger · .s</div>
+          <div class="ds-row">
+            <button type="button" class="icon-btn" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg></button>
+            <button type="button" class="icon-btn ghost" title="Next"><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+            <button type="button" class="icon-btn primary" title="Send"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor"><path d="M4 12l16-8-6 16-2.5-6.5z" /></svg></button>
+            <button type="button" class="icon-btn danger" title="Stop"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill: currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg></button>
+            <button type="button" class="icon-btn ghost s newchat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg></button>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Segmented</b>.seg · button.on</div>
+          <div class="seg" role="group">
+            <button type="button" class="on">Variable size</button>
+            <button type="button">Fixed size</button>
+          </div>
+          <div class="seg" role="group">
+            <button type="button">0.5×</button>
+            <button type="button" class="on">1×</button>
+            <button type="button">2×</button>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Field</b>.field-label · .input · .hint</div>
+          <form class="settings">
+            <label>
+              <span class="field-label">Anthropic API key</span>
+              <span class="key-row"><input class="input" type="password" placeholder="saved ••••Q7d2" /><button type="button" class="btn ghost">Remove</button></span>
+              <span class="hint">Stored only in this browser.</span>
+            </label>
+            <label>
+              <span class="field-label">Reasoning depth</span>
+              <select class="input"><option>medium</option></select>
+            </label>
+          </form>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Menu</b>.menu · floats, so it has the shadow</div>
+          <ul class="menu model-list" role="listbox">
+            <li class="model-option active"><span class="model-name">Claude Sonnet 5.5</span><span class="model-price">$2 / $10</span><span class="model-id">claude-sonnet-5-5</span></li>
+            <li class="model-option"><span class="model-name">Claude Haiku 5.5</span><span class="model-price">$1 / $5</span><span class="model-id">claude-haiku-5-5</span></li>
+          </ul>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Notice</b>.notice · .warn .error</div>
+          <div class="notice">Hot-cold runs on Haiku 5.5.</div>
+          <div class="notice warn">2 minutes left on the timer.</div>
+          <div class="notice error">The API key was rejected (401).</div>
+        </div>
+      </section>
+
+      <!-- ============ Column 3: content ============ -->
+      <section class="ds-panel">
+        <div class="ds-item">
+          <div class="ds-name"><b>List</b>.list-row</div>
+          <div>
+            <div class="list-row history-item">
+              <a href="#">Valid Parentheses</a>
+              <span class="details">Nov 13 · Easy · <span class="within">09:00 / 15:00</span> · hints 1 · submits 1</span>
+            </div>
+            <div class="list-row history-item">
+              <a href="#">Longest Substring Without Repeating Characters</a>
+              <span class="details">Nov 11 · Medium · <span class="over">35:00 / 30:00</span> · hints 3 · submits 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Code</b>code · pre · .codeblock</div>
+          <div class="msg assistant"><div class="codeblock"><pre><code>for right in range(n):
+    while s[right] in window:
+        window.remove(s[left])</code></pre><button type="button" class="btn s">Copy</button></div></div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Dialog</b>.dialog · rare, modal, blurs the panel</div>
+          <dialog class="dialog" open style="position: relative; inset: auto; margin: 0 auto">
+            <button type="button" class="icon-btn ghost s ra-close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+            <div class="ra-step">
+              <h2 class="ra-title">Three problems solved!</h2>
+              <p class="ra-text">Is the coach helping you?</p>
+              <div class="ra-pair">
+                <button type="button" class="btn">Yes</button>
+                <button type="button" class="btn">Not really</button>
+              </div>
+            </div>
+          </dialog>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Veil</b>.veil · .dialog.veil-box · a view that cannot be used yet</div>
+          <div style="position: relative; display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-l); overflow: hidden">
+            <div class="card" inert>
+              <span class="timer">07:32</span>
+              <div class="progress"><div style="width: 40%"></div></div>
+            </div>
+            <div class="ds-row" inert>
+              <button type="button" class="chip">Hint</button>
+              <button type="button" class="chip">Review my code</button>
+              <button type="button" class="chip">Plan</button>
+            </div>
+            <div class="veil">
+              <div class="dialog veil-box">
+                <h2 class="veil-title">AI is off</h2>
+                <p class="veil-text">Hints, code review and hot-cold need a model.</p>
+                <button type="button" class="btn primary">Turn on AI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Empty state</b>.empty</div>
+          <p class="empty">Open a problem on leetcode.com: the coach follows the tab you are on.</p>
+        </div>
+
+        <div class="ds-item">
+          <div class="ds-name"><b>Type</b>--text-xs … --text-xl</div>
+          <span class="timer">07:32</span>
+          <span class="p-title">1. Two Sum</span>
+          <span>Body text, buttons: 14</span>
+          <span class="field-label">Labels, chips, secondary text: 13</span>
+          <span class="hint">Hints, meta: 12</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

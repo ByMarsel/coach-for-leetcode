@@ -1,0 +1,31 @@
+{
+  "name": "coach-for-leetcode",
+  "version": "0.7.0",
+  "private": true,
+  "description": "AI Coach for LeetCode: a learning-mode browser extension with a timer, a hint ladder, code review and step-by-step algorithm patterns, on the AI model you choose",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "package": "npm run build && node package.mjs",
+    "e2e": "node e2e/run.mjs dist",
+    "e2e:local": "node e2e/local.mjs dist"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0",
+    "openai": "^7.53.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "puppeteer": "^25.16.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}
