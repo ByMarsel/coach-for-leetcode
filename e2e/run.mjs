@@ -359,8 +359,14 @@ if (panel) {
       about.links.length === 5 &&
       about.links[0] === 'Patterns Hero ↗=https://www.patternshero.com/ru/?utm_source=ai-coach&utm_medium=extension&utm_content=settings' &&
       about.links.slice(1, 4).every((l) => l.includes('github.com/ByMarsel/coach-for-leetcode')) &&
-      about.links[4]?.endsWith('=mailto:help@marsel.engineer'),
+      about.links[4]?.endsWith('=mailto:privacy@patternshero.com'),
     JSON.stringify(about),
+  );
+  const raSupport = await panel.evaluate(() => document.querySelector('#review-ask [data-ra="support"]')?.getAttribute('href'));
+  check(
+    'rating prompt writes to the same contact address',
+    raSupport === 'mailto:privacy@patternshero.com?subject=AI%20Coach%20for%20LeetCode%20feedback',
+    String(raSupport),
   );
 
   await panel.evaluate(() => document.querySelector('.key-remove[data-provider="anthropic"]').click());

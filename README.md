@@ -114,7 +114,7 @@ The code: `src/page/` runs on the LeetCode page, `src/panel/` is the side panel 
 
 ## 🙋 Help
 
-Questions, ideas or bugs: [open an issue](https://github.com/ByMarsel/coach-for-leetcode/issues) or write to [help@marsel.engineer](mailto:help@marsel.engineer).
+Questions, ideas or bugs: [open an issue](https://github.com/ByMarsel/coach-for-leetcode/issues) or write to [privacy@patternshero.com](mailto:privacy@patternshero.com).
 
 ---
 

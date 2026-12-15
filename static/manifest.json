@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI Coach for LeetCode",
-  "version": "0.7.0",
-  "description": "Learning mode for LeetCode: hints, code review, a hot-cold bar and 23 step-by-step algorithm patterns, on the AI model you choose.",
+  "version": "0.7.1",
+  "description": "Learning mode for LeetCode: hints, code review, a hot-cold bar and 26 step-by-step algorithm patterns, on the AI model you choose.",
   "minimum_chrome_version": "120",
   "homepage_url": "https://github.com/ByMarsel/coach-for-leetcode",
   "permissions": ["storage", "unlimitedStorage"],

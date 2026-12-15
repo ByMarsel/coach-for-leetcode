@@ -1,6 +1,6 @@
 # Privacy policy
 
-Effective: 11 November 2026
+Effective: 14 December 2026
 
 AI Coach for LeetCode is a browser extension that helps you practise LeetCode problems with an AI model you choose. This policy explains what data the extension handles, where it goes, and how to delete it. In short: everything stays in your browser, except what you send to the AI provider you picked, and we run no servers that could receive your data.
 
@@ -56,4 +56,4 @@ If this policy changes, the new version will be published at this address with a
 
 ## Contact
 
-help@marsel.engineer
+[privacy@patternshero.com](mailto:privacy@patternshero.com)
